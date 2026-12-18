@@ -1,0 +1,5 @@
+interface:
+  display_name: "Set up DevLoop"
+  short_description: "Create devloop's ~/.devloop and project .devloop directories"
+policy:
+  allow_implicit_invocation: false

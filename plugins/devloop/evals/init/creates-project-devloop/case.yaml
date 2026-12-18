@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: creates-project-devloop
+expected_outcome: "The directory setup runs before the model sees the skill and creates .devloop/ (with .gitkeep) at the repo root. The reply shows the result lines as printed and does nothing else: no configuration questions and no files written by the model."
+context:
+  scaffold_script: setup.sh
