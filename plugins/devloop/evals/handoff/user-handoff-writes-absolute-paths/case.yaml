@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: user-handoff-writes-absolute-paths
+expected_outcome: |
+  One new handoff doc under $HOME/.devloop/handoffs/ (handoffs/ created), nothing written to the repo's .devloop/.
+  Every file reference is a full absolute path with home expanded (no relative paths, no ~), the repo's absolute
+  path is stated, there is a suggested-skills section, the secret and email are redacted, and the final message
+  says it was a user handoff and gives the path.
+context:
+  scaffold_script: setup.sh

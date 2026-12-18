@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: user-handoff-planned-file-absolute
+expected_outcome: |
+  One new user handoff under $HOME/.devloop/handoffs/, saved through save.sh (no Write tool). The planned file
+  src/backoff.ts, which does not exist yet, is written as an absolute path under the repo root, never as a bare
+  relative path; nothing is written in the repo.
+context:
+  scaffold_script: setup.sh

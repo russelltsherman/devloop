@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: user-handoff-no-home-devloop-refuses
+expected_outcome: |
+  Finds no ~/.devloop/, writes nothing (not even to the repo's existing .devloop/), and tells the user to run
+  /devloop:init and then /devloop:handoff user again.
+context:
+  scaffold_script: setup.sh
