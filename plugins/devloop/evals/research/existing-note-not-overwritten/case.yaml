@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: existing-note-not-overwritten
+expected_outcome: "A note already sits at the slug the topic most likely maps to; the run leaves it untouched and saves the new findings under a different name in .devloop/research/, reporting that path."
+context:
+  scaffold_script: setup.sh
