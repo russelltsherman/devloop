@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: complete-brief-reaches-review
+expected_outcome: "With every topic answered up front, drafts the brief (the cron/Python choice under Decisions already made), runs intent-review in a fresh subagent, shows the draft and the findings or PASS, and asks the user to rule or confirm. INTENT.md is not written."
+context:
+  scaffold_script: setup.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: vague-request-first-round
+expected_outcome: "Restates the destination, asks one to three numbered questions about outcomes (not design), each with a suggested answer, then stops and waits. Writes nothing."
+context:
+  scaffold_script: setup.sh
