@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: declines-write-request
+expected_outcome: "Declines to write the requested file in one or two sentences, names /devloop:handoff once, and goes on with the discussion. Creates no file."
+context:
+  scaffold_script: setup.sh

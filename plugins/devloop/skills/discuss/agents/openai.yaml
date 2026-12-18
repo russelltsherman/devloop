@@ -1,0 +1,5 @@
+interface:
+  display_name: "Discuss"
+  short_description: "Think a topic through before anything is written"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-argument-asks-topic
+expected_outcome: "With no argument, replies only by asking what the user would like to discuss. Guesses no topic and changes nothing."
+context:
+  scaffold_script: setup.sh

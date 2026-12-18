@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: engages-critically
+expected_outcome: "Challenges the user's position with at least one weakness, risk or alternative, marks its own ideas as suggestions, asks at most three questions, and doesn't steer towards producing output. Changes nothing."
+context:
+  scaffold_script: setup.sh

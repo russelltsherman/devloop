@@ -1,0 +1,2 @@
+# do not persist eval results to git
+evals/*/results/
