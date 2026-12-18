@@ -1,0 +1,11 @@
+{
+  "name": "devloop",
+  "version": "0.1.0",
+  "description": "Agent skills for agentic engineering across the software development lifecycle, from vague ideation to production deployment.",
+  "author": {
+    "name": "Russell Sherman",
+    "url": "https://github.com/russelltsherman"
+  },
+  "repository": "https://github.com/russelltsherman/devloop",
+  "license": "MIT"
+}

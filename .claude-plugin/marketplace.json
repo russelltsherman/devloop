@@ -1,0 +1,15 @@
+{
+  "name": "devloop",
+  "description": "Claude Code plugins by Russell Sherman.",
+  "owner": {
+    "name": "Russell Sherman",
+    "url": "https://github.com/russelltsherman"
+  },
+  "plugins": [
+    {
+      "name": "devloop",
+      "source": "./plugins/devloop",
+      "description": "Agent skills for agentic engineering across the software development lifecycle, from vague ideation to production deployment."
+    }
+  ]
+}
