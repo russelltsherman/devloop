@@ -1,6 +1,6 @@
 ---
 name: intent-review
-description: Review an INTENT.md brief against a closed six-check list (structure, non-limits posing as constraints, uncheckable success criteria, contradictions, design leaks, lines that need the conversation to make sense) and write the findings to .devloop/reviews/. Use when the intent skill has a draft ready, or when asked to review, check or re-review an INTENT.md.
+description: Review an INTENT.md brief against a closed six-check list (structure, non-limits posing as constraints, uncheckable success criteria, contradictions, design leaks, lines that need the conversation to make sense) and write the findings to a review file (the feature folder's reviews/ for a brief under .devloop/features/, else .devloop/reviews/). Use when the intent skill has a draft ready, or when asked to review, check or re-review an INTENT.md.
 argument-hint: "[path to INTENT.md; defaults to ./INTENT.md]"
 ---
 
@@ -36,9 +36,9 @@ The sections are those of `${CLAUDE_SKILL_DIR}/../intent/templates/INTENT-TEMPLA
 
 ### 1. Locate the brief and its review history
 
-- **Target:** the path given, else `./INTENT.md`. When the intent skill calls you with a draft not yet written to disk, review the draft text it gives you and treat its intended path as the target.
-- **Review directory:** `.devloop/reviews/` at the project root (the root of the current git repository, or the current directory outside one), wherever the target lives.
-- **Review file name:** `<stem>-review-<n>.md`, `<n>` counting from 1. `<stem>` is the target's file name without extension (`INTENT`). When the target isn't at the project root, append `-` and the name of the directory it sits in, so briefs in different directories keep separate round histories: `.devloop/discoveries/tracker-cli/INTENT.md` gives `INTENT-tracker-cli`.
+- **Target:** the path given, else `./INTENT.md`. When the intent skill calls you with a draft file (`INTENT.draft.md`) and the target path the brief will be moved to, review the draft file's text and treat the target path as the target: the review directory and file name come from the target, not the draft file.
+- **Review directory:** when the target sits in a feature folder (`.devloop/features/<slug>/` at the project root), the `reviews/` folder inside it. Otherwise `.devloop/reviews/` at the project root (the root of the current git repository, or the current directory outside one).
+- **Review file name:** `<stem>-review-<n>.md`, `<n>` counting from 1. `<stem>` is the target's file name without extension (`INTENT`), so a brief in a feature folder gets `reviews/INTENT-review-1.md`. Outside a feature folder, when the target isn't at the project root, append `-` and the name of the directory it sits in, so briefs in different directories keep separate round histories: `.devloop/discoveries/tracker-cli/INTENT.md` gives `INTENT-tracker-cli`.
 - Read every existing review file for this target, plus any review file the operator passes you. This round's number is one more than the highest existing `<n>`.
 
 Done when you have the brief's full text, this round's number, and every prior finding with its `Operator:` line.
@@ -75,7 +75,7 @@ Done when every non-exempt line has been tested against all six checks.
 
 ### 5. Write the review file
 
-Write `.devloop/reviews/<stem>-review-<n>.md`, creating the directory if needed, in this format:
+Write `<review directory>/<stem>-review-<n>.md`, creating the directory if needed, in this format:
 
 ```markdown
 # Review <n> of <target path>

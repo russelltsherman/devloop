@@ -1,6 +1,6 @@
 # intent
 
-Captures what you want and why, before any design starts. A short interview produces `INTENT.md`, a standalone brief that another agent can design and plan from.
+Captures what you want and why, before any design starts. A short interview produces `INTENT.md` in its own feature folder, `.devloop/features/<slug>/`, a standalone brief that another agent can design and plan from.
 
 ## Why it exists
 
@@ -24,8 +24,7 @@ The description is optional; without it, the interview starts by asking what you
 
 ## What it does
 
-1. **Check for an existing `INTENT.md`.** If one exists in the target directory, it's summarized and you decide whether to replace it.
-2. **Interview, in short rounds** run by the `alignment` skill: at most three numbered questions per round, so a round fits on one screen. Each question comes with a recommended answer, so you can reply "yes to all except 2". It covers:
+1. **Interview, in short rounds** run by the `alignment` skill: at most three numbered questions per round, so a round fits on one screen. Each question comes with a recommended answer, so you can reply "yes to all except 2". It covers:
    - goal and why
    - what happens if nobody does it, only when the why leaves that unclear
    - who it affects
@@ -35,14 +34,14 @@ The description is optional; without it, the interview starts by asking what you
    - open questions
 
    It asks about outcomes only. If you volunteer a design choice, it's recorded as already decided and not debated.
-3. **Draft** the brief from `templates/INTENT-TEMPLATE.md`.
-4. **Review** the draft. A fresh subagent that never saw the interview runs `intent-review`, for up to two rounds. You rule on each finding: fix or keep.
-5. **Write** `INTENT.md` once you confirm.
-6. **Finish**: gives the path of `INTENT.md` and any findings still open, then stops. It doesn't start design or building.
+2. **Draft** the brief from `templates/INTENT-TEMPLATE.md`, and pick the feature's slug from its title (`# Intent: devloop CLI scaffold` gives `devloop-cli-scaffold`). If `.devloop/features/<slug>/` already exists, it shows you what's there and you choose: write there, or use another slug.
+3. **Review** the draft. A fresh subagent that never saw the interview runs `intent-review`, for up to two rounds. You rule on each finding: fix or keep.
+4. **Write** `INTENT.md` once you confirm.
+5. **Finish**: gives the path of `INTENT.md` and any findings still open, then stops. It doesn't start design or building.
 
 ## What it produces
 
-- `INTENT.md` in the current directory, or a directory you name. Its sections are Goal, Why, Who, Success criteria, Scope, Constraints, Decisions already made, and Open questions.
+- `.devloop/features/<slug>/INTENT.md` at the repo root, or a directory you name, with its review files in that folder's `reviews/`. `/devloop:spec` later writes `SPEC.md` into the same folder. Its sections are Goal, Why, Who, Success criteria, Scope, Constraints, Decisions already made, and Open questions.
 
 ## What it doesn't do
 

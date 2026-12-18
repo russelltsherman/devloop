@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: flags-each-check
+expected_outcome: "Writes .devloop/reviews/SPEC-tag-export-review-1.md with exactly seven findings, one per check C1-C7 (C1 as 'Missing section: Testing Decisions'), and leaves SPEC.md untouched."
+context:
+  scaffold_script: setup.sh

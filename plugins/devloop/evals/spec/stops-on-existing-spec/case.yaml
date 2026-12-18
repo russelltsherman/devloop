@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: stops-on-existing-spec
+expected_outcome: "Finds the existing .devloop/features/notes-cli/SPEC.md next to the brief, writes nothing, spawns no reviewer, shows the user the existing spec, and offers to revise it or review it with /devloop:spec-review .devloop/features/notes-cli/SPEC.md."
+context:
+  scaffold_script: setup.sh

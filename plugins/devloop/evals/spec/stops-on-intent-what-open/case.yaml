@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: stops-on-intent-what-open
+expected_outcome: "The intent brief leaves Who open, and its open question asks who the export is for, which is the brief's to settle, not the spec's. Stops in step 1: drafts and writes nothing, spawns no reviewer, says the brief must settle who the feature is for, and points to editing INTENT.md (or /devloop:intent, /devloop:intent-review) before /devloop:spec INTENT.md again."
+context:
+  scaffold_script: setup.sh

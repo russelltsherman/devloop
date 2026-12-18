@@ -7,8 +7,8 @@
 #   R1-05 C5 existing Jenkins server    keep   (line still present)       -> kept
 set -euo pipefail
 git init -q -b main
-mkdir -p .devloop/reviews
-cat > INTENT.md <<'MD'
+mkdir -p .devloop/features/nightly-sales-report/reviews
+cat > .devloop/features/nightly-sales-report/INTENT.md <<'MD'
 # Intent: Nightly sales report
 
 ## Goal
@@ -47,8 +47,8 @@ Twelve store managers receive the report; the finance team owns the figures.
 
 - None.
 MD
-cat > .devloop/reviews/INTENT-review-1.md <<'MD'
-# Review 1 of INTENT.md
+cat > .devloop/features/nightly-sales-report/reviews/INTENT-review-1.md <<'MD'
+# Review 1 of .devloop/features/nightly-sales-report/INTENT.md
 
 Result: 5 findings
 

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: second-round-rulings
+expected_outcome: "Writes .devloop/features/tag-export/reviews/SPEC-review-2.md (the feature folder's reviews/, not .devloop/reviews/) with exactly one finding (the C3 path line marked fixed but unchanged); the kept C1 condition, C4 pair, C5 line and C7 story are not reported again; prior findings read R1-01, R1-04, R1-05, R1-07 kept, R1-02 and R1-06 resolved, R1-03 open. SPEC.md and SPEC-review-1.md are untouched."
+context:
+  scaffold_script: setup.sh

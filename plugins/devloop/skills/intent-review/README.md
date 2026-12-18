@@ -36,7 +36,7 @@ Nothing else is reported: not whether the idea is good, not what's missing, not 
 
 ## What it produces
 
-A review file in `.devloop/reviews/` at the project root, wherever the brief lives, named `<stem>-review-<n>.md` (`INTENT-review-1.md`, then `-2`, and so on). A brief outside the project root adds its directory's name to the stem: `.devloop/discoveries/tracker-cli/INTENT.md` gets `INTENT-tracker-cli-review-1.md`. Each finding:
+A review file named `<stem>-review-<n>.md` (`INTENT-review-1.md`, then `-2`, and so on). For a brief in a feature folder (`.devloop/features/<slug>/INTENT.md`), it goes in that folder's `reviews/`. For any other brief, it goes in `.devloop/reviews/` at the project root, and a brief outside the project root adds its directory's name to the stem: `.devloop/discoveries/tracker-cli/INTENT.md` gets `INTENT-tracker-cli-review-1.md`. Each finding:
 
 - names its check
 - quotes the offending line (both lines for a contradiction; a structure finding states the condition instead, such as `Missing section: Who`)

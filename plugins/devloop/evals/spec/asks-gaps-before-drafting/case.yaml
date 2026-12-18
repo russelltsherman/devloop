@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: asks-gaps-before-drafting
+expected_outcome: "The intent brief decides what and why but no exact behaviour, so step 2 finds gaps (the subcommand's arguments, the export file format, messages, exit statuses, edge cases such as no matching notes or an existing output file). It puts them to the user in one round, each with a recommended answer, marks the export file format as a contract, and waits: writes nothing, spawns no reviewer, shows no draft."
+context:
+  scaffold_script: setup.sh

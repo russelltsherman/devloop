@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spec Review"
+  short_description: "Review a feature spec against fixed checks"
