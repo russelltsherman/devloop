@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "devloop": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/russelltsherman/src/github.com/russelltsherman/devloop"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "devloop@devloop": true
+  }
+}
