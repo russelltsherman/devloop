@@ -1,8 +1,7 @@
 ---
 name: spec
-description: "Turn an intent brief (INTENT.md) or the current conversation into a feature spec written to SPEC.md in its feature folder (.devloop/features/<slug>/, beside the brief): commitments taken from their sources, gaps put to the user with recommended answers before drafting, the draft reviewed by a subagent with spec-review, findings fixed without asking unless the fix changes a commitment or conflicts with the intent, then reviewed again until a round passes (at most four rounds) and approved by the user."
+description: "Turn an intent brief (INTENT.md) or the current conversation into a feature spec written to SPEC.md in its feature folder (.devloop/features/<slug>/, beside the brief), or revise the SPEC.md already there: commitments taken from their sources, gaps put to the user with recommended answers before drafting, the draft reviewed by a subagent with spec-review, findings fixed without asking unless the fix changes a commitment or conflicts with the intent, then reviewed again until a round passes (at most four rounds) and approved by the user."
 argument-hint: "[path to an INTENT.md or other source document]"
-disable-model-invocation: true
 ---
 
 This skill takes a source document (usually an intent brief), the current conversation and the codebase, and produces a spec in a local file. It **synthesizes**: every behaviour the spec commits to comes from a source, or from a ruling the user gave in this session. It asks the user only to rule or confirm:
@@ -29,7 +28,7 @@ When the reference is an **intent brief** (the `INTENT.md` that the intent skill
 - Each Open question is a gap for step 2, unless it is about what is wanted or why (below).
 - If the Goal, Why or Who is missing or left open, or an Open question asks what is wanted or why rather than how it should behave, stop and write nothing: the brief has to settle that, not the spec (see [Next step](#next-step)).
 
-If the target is already known (beside an intent brief) and exists, stop and write nothing: show the user the existing spec, and offer to revise it in conversation or review it (see [Next step](#next-step)).
+If the target is already known (beside an intent brief) and exists, this run is a **revision** of that spec. Tell the user which spec it is, and ask what to change unless they already said. A revision runs every step below on the existing spec: its commitments keep the sources they cite, step 2 sources only the commitments the change adds or alters, and the draft starts as a copy of the existing spec (step 4). The existing `SPEC.md` stays as it is until step 7 replaces it.
 
 If the target is known and its draft file exists, an earlier session stopped before approval. Tell the user its title and ask: resume it, or start over. To resume, take that draft as the user's earlier work and go to step 5: its folder's spec review files are this draft's earlier rounds, so don't offer to move them aside. To start over, overwrite the draft file when you draft (step 4).
 
@@ -58,15 +57,19 @@ Sketch out the seams at which you're going to test the feature. Existing seams s
 
 Read `${CLAUDE_SKILL_DIR}/templates/SPEC-TEMPLATE.md`, then draft the spec from it, under a `# <feature name>` title line. Every rule a ticket will assert is stated exactly in the spec: the message text, the exit status, the precedence. If a value still feels like something to leave open while you draft, it is a gap that step 2 missed. Write your recommended answer into the draft, and put the gap to the user with that answer, marked as a gap, in round 1's ruling round (step 5).
 
-When there is no intent brief, choose the target now. The feature's **slug** is the kebab-case of the title: lowercase, every run of characters other than letters and digits replaced by one hyphen, no leading or trailing hyphen. The target is `.devloop/features/<slug>/SPEC.md`. If that folder already holds a `SPEC.md`, stop as in step 1. If it holds a `SPEC.draft.md`, offer to resume it or start over, as in step 1. If it exists with other files, tell the user what is in it and ask: write the spec there, or use another slug (suggest one), and wait for the answer.
+When there is no intent brief, choose the target now. The feature's **slug** is the kebab-case of the title: lowercase, every run of characters other than letters and digits replaced by one hyphen, no leading or trailing hyphen. The target is `.devloop/features/<slug>/SPEC.md`. If that folder already holds a `SPEC.md`, tell the user and ask: revise that spec (a revision, as in step 1), or use another slug (suggest one), and wait for the answer. If it holds a `SPEC.draft.md`, offer to resume it or start over, as in step 1. If it exists with other files, tell the user what is in it and ask: write the spec there, or use another slug (suggest one), and wait for the answer.
+
+For a revision, the draft is a copy of the existing `SPEC.md` with the requested changes made in it. Change only what the revision asks for and what its new or altered commitments require.
 
 **Write the draft file**, creating the folders if needed, and tell the user in one line that you wrote the draft and its path. Nothing is written to the target until step 7.
+
+**When revising, delete the existing spec's review files** right after writing the draft file: the files named in step 5 for this target. They reviewed the old version, so the revision starts its own round history with a fresh four rounds. Tell the user in one line which files you deleted. A resumed revision draft (step 1) skips this: the review files present then are its own earlier rounds.
 
 ### 5. Review the draft (until a round passes, at most four rounds)
 
 You drafted with the whole conversation in context, so the spec reads as complete to you. A subagent with none of this conversation reads the draft the way the person working from it will, and checks it against spec-review's closed list. Every change, yours or the user's, is reviewed by the next round, so keep going until a round passes.
 
-**Before the first round, check for old review files**: the spec review files spec-review will read for this target, which are `reviews/SPEC-review-*.md` in the target's feature folder, or, for a target outside a feature folder (beside an intent brief kept elsewhere), `.devloop/reviews/SPEC-<slug>-review-*.md` at the project root, `<slug>` being the kebab-case of the spec's title. spec-review treats any it finds as this draft's history, though they may belong to an earlier spec with the same name. Tell the user and ask whether to move them aside first. If they choose to keep them, that's their call: the files stay and count as previous rounds. Say what that means before going on: round numbers carry over and spec-review refuses an automated round after round 4, so each old file leaves one round fewer (four or more leave none), and an old `keep` can exempt a line that appears verbatim in both specs.
+**Before the first round of a new spec, check for old review files** (a revision already deleted its old ones in step 4): the spec review files spec-review will read for this target, which are `reviews/SPEC-review-*.md` in the target's feature folder, or, for a target outside a feature folder (beside an intent brief kept elsewhere), `.devloop/reviews/SPEC-<slug>-review-*.md` at the project root, `<slug>` being the kebab-case of the spec's title. spec-review treats any it finds as this draft's history, though they may belong to an earlier spec with the same name. Tell the user and ask whether to move them aside first. If they choose to keep them, that's their call: the files stay and count as previous rounds. Say what that means before going on: round numbers carry over and spec-review refuses an automated round after round 4, so each old file leaves one round fewer (four or more leave none), and an old `keep` can exempt a line that appears verbatim in both specs.
 
 Each round:
 
@@ -120,7 +123,7 @@ Leave out what the user already approved in advance. If the user asks for change
 
 ### 7. Write
 
-Only after the user approves, move the draft file to the target, so no draft file is left behind. Give the user the spec's path and the paths of the review files, with any findings left open and any lines left unreviewed.
+Only after the user approves, move the draft file to the target, replacing the existing spec when revising, so no draft file is left behind. Give the user the spec's path and the paths of the review files, with any findings left open and any lines left unreviewed.
 
 ## Next step
 
@@ -144,10 +147,6 @@ Every exit ends by coaching the user on what to do next: one line on why, then a
   then
   ```
   /devloop:spec <the intent's path, if there is one>
-  ```
-- **A spec already exists at the target**: revise it with the user in conversation, or review it as it stands:
-  ```
-  /devloop:spec-review <the existing spec's path>
   ```
 - **Waiting on another feature's spec**: write that one first, then this one.
   ```

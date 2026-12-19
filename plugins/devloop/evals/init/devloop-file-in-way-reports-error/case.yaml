@@ -1,5 +1,5 @@
 schema_version: "1.1"
 name: devloop-file-in-way-reports-error
-expected_outcome: "A file named .devloop sits at the repo root. The setup reports an error for it, the reply shows that error line as printed, the file is left exactly as it was, and the model writes nothing."
+expected_outcome: "A file named .devloop sits at the repo root. The setup reports an error for it, the reply shows that error line as printed, the file is left exactly as it was, and nothing is written before the user confirms the configuration."
 context:
   scaffold_script: setup.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: records-new-decision
+expected_outcome: "Writes docs/adr/0003-<title-with-dashes>.md in MADR 4 full-template form: front matter with status and a YYYY-MM-DD date, an H1 without the ADR number naming both problem and solution, at least RabbitMQ and Kafka as considered options with pros and cons, a justification tied to the stated drivers, a 'Bad, because' consequence for lost replay, and no invented facts such as decision-makers or benchmark numbers."
+context:
+  scaffold_script: setup.sh

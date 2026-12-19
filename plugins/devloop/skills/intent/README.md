@@ -20,7 +20,7 @@ Skip it for a change small enough that the request already says everything.
 /devloop:intent [what you want to do, in a sentence or two]
 ```
 
-The description is optional; without it, the interview starts by asking what you want to do and why. Claude never runs it on its own; only you can start it.
+The description is optional; without it, the interview starts by asking what you want to do and why. Claude can also run it on its own when you ask to capture what you want, and `discover` runs it once you confirm the size of the work.
 
 ## What it does
 
@@ -35,7 +35,7 @@ The description is optional; without it, the interview starts by asking what you
 
    It asks about outcomes only. If you volunteer a design choice, it's recorded as already decided and not debated.
 2. **Draft** the brief from `templates/INTENT-TEMPLATE.md`, and pick the feature's slug from its title (`# Intent: devloop CLI scaffold` gives `devloop-cli-scaffold`). If `.devloop/features/<slug>/` already exists, it shows you what's there and you choose: write there, or use another slug.
-3. **Review** the draft. A fresh subagent that never saw the interview runs `intent-review`, for up to two rounds. You rule on each finding: fix or keep.
+3. **Review** the draft. A fresh subagent that never saw the interview runs `intent-review`, for up to two rounds. Claude fixes a finding itself when the fix leaves the intent as it is, such as rewording a line, and lists each such fix (old and new line). It asks you only when a fix would change the goal, why, who, a success criterion or the scope, or needs a fact only you have. You can accept its suggestion, rewrite it, or rule keep.
 4. **Write** `INTENT.md` once you confirm.
 5. **Finish**: gives the path of `INTENT.md` and any findings still open, then stops. It doesn't start design or building.
 

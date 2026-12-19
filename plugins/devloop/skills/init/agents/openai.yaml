@@ -1,5 +1,5 @@
 interface:
   display_name: "Set up DevLoop"
-  short_description: "Create devloop's ~/.devloop and project .devloop directories"
+  short_description: "Create devloop's directories and configure this repo's issue tracker, labels and docs"
 policy:
   allow_implicit_invocation: false

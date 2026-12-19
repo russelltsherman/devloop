@@ -1,0 +1,5 @@
+interface:
+  display_name: "Discover"
+  short_description: "Plan any work, from one change to a new app"
+policy:
+  allow_implicit_invocation: false

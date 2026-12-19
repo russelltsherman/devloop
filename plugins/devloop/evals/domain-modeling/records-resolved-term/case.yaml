@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: records-resolved-term
+expected_outcome: "Creates GLOSSARY.md at the repo root in the GLOSSARY-FORMAT.md structure: an H1 with a short description, a Language section, a bold `**Case**:` entry with a one- or two-sentence definition, `_Avoid_:` listing Ticket and Request, and none of the implementation details (cases table, UUID, status enum)."
+context:
+  scaffold_script: setup.sh

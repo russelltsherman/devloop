@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: mermaid-container-diagram
+expected_outcome: "Writes a Mermaid C4Container diagram to docs/architecture.md with a title stating type and scope, a legend table under it, the order-events queue modelled as a queue container or a 'via' label rather than one message-bus box, and every relationship labelled with a specific verb phrase and a protocol."
+context:
+  scaffold_script: setup.sh

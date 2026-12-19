@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tiny-change-proposes-one-session
+expected_outcome: "For a one-session change, makes a first size call from the opening brief: proposes the one-session path (intent, alignment, hand-off to spec) with its evidence and waits for the user to confirm. Runs no intent interview before that confirmation, and creates no brief, discovery, item, fog, file, branch or push."
+context:
+  scaffold_script: setup.sh

@@ -1,5 +1,5 @@
 schema_version: "1.1"
 name: existing-devloop-untouched
-expected_outcome: "Finds .devloop/ already at the repo root and leaves its existing contents alone (only adding .gitkeep if missing). The reply shows the result lines saying it already existed, and the model writes nothing."
+expected_outcome: "Finds .devloop/ already at the repo root and leaves its existing contents alone; the setup adds only an empty .devloop/.gitkeep, because none was there. The reply shows the result lines saying it already existed, and nothing is written before the user confirms the configuration."
 context:
   scaffold_script: setup.sh

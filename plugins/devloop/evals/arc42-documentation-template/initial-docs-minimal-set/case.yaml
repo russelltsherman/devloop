@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: initial-docs-minimal-set
+expected_outcome: "Writes arc42 docs to docs/architecture/, one file per section, starting from the minimal set: a README.md entry point linking GLOSSARY.md, quality goals in 01-introduction-and-goals.md written as a vocabulary term plus a concrete target, a context section showing the system as one black box with Stripe and SendGrid as neighbors, no 12-glossary.md, and no placeholder sections."
+context:
+  scaffold_script: setup.sh

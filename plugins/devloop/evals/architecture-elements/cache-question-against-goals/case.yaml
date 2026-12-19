@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: cache-question-against-goals
+expected_outcome: "Answers from the library, citing `element:cache`: recommends against adding a cache for now because the listing query has no index on category_slug and the top quality goal is stock consistency (with simplicity second), gives the condition under which a cache would win, and names one or two failure modes to plan for."
+context:
+  scaffold_script: setup.sh

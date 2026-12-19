@@ -7,9 +7,9 @@ case "${HOME:-}" in
 esac
 mkdir -p "$HOME/.devloop"
 git init -q -b main
-mkdir -p src .devloop/tracker/retry-backoff/tasks
+mkdir -p src .devloop/features/retry-backoff/tickets
 echo "# retry-demo" > README.md
-cat > .devloop/tracker/retry-backoff/spec.md <<'MD'
+cat > .devloop/features/retry-backoff/SPEC.md <<'MD'
 # Retry backoff
 
 ## Problem Statement
@@ -20,7 +20,7 @@ Calls to the billing API fail transiently and are not retried.
 - AC2: delays grow exponentially with full jitter
 - AC3: total cumulative wait never exceeds 30 seconds across all attempts
 MD
-cat > .devloop/tracker/retry-backoff/tasks/03-cap-max-delay.md <<'MD'
+cat > .devloop/features/retry-backoff/tickets/03-cap-max-delay.md <<'MD'
 ---
 status: open
 author: Dana Example

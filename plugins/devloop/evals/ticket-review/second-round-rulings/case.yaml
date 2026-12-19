@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: second-round-rulings
+expected_outcome: "Writes .devloop/features/notes-cli/reviews/TICKET-03-review-2.md with exactly one finding (the C3 path line marked fixed but unchanged); the kept C1 condition, C4 pair, C5 line and C7 line are not reported again; prior findings read R1-01, R1-02, R1-04, R1-05 kept, R1-03 and R1-06 resolved, R1-07 open. The ticket file and TICKET-03-review-1.md are untouched."
+context:
+  scaffold_script: setup.sh

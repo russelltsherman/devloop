@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: dual-write-against-goals
+expected_outcome: "Answers from the library, citing `pattern:transactional-outbox`: recommends a transactional outbox, names idempotent consumers on the Fulfilment Worker as a required companion because delivery becomes at-least-once, and picks a polling relay over change data capture (or makes CDC the runner-up) because the simplicity goal rules out running extra infrastructure."
+context:
+  scaffold_script: setup.sh

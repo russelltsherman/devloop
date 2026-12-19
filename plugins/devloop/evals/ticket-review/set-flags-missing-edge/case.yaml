@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: set-flags-missing-edge
+expected_outcome: "Reviewing published ticket 03 (blocked_by [\"01\"]), whose criteria run `notes add`, which ticket 02 builds, writes .devloop/features/notes-cli/reviews/TICKET-03-review-1.md with a B2 finding naming the missing edge to 02. No ticket file is edited."
+context:
+  scaffold_script: setup.sh

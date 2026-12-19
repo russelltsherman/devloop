@@ -20,11 +20,11 @@ new_sandbox() {
 
 new_repo() { # creates $SANDBOX/repo with a .git dir and some files
   REPO="$SANDBOX/repo"
-  mkdir -p "$REPO/.git" "$REPO/src" "$REPO/.devloop/tracker/retry-backoff/tasks"
+  mkdir -p "$REPO/.git" "$REPO/src" "$REPO/.devloop/features/retry-backoff/tickets"
   echo x > "$REPO/src/retry.ts"
   echo x > "$REPO/README.md"
-  echo x > "$REPO/.devloop/tracker/retry-backoff/spec.md"
-  echo x > "$REPO/.devloop/tracker/retry-backoff/tasks/03-cap-max-delay.md"
+  echo x > "$REPO/.devloop/features/retry-backoff/SPEC.md"
+  echo x > "$REPO/.devloop/features/retry-backoff/tickets/03-cap-max-delay.md"
 }
 
 run() { # cwd, mode, slug; document on stdin. Sets out, rc.
@@ -37,7 +37,7 @@ saved_file() { echo "$out" | sed -n 's/^saved //p'; }
 # 1. Project handoff from a subdirectory: saved at the repo root's .devloop/handoffs, content unchanged.
 new_sandbox; new_repo
 doc='# Handoff
-See `src/retry.ts` and .devloop/tracker/retry-backoff/spec.md.'
+See `src/retry.ts` and .devloop/features/retry-backoff/SPEC.md.'
 run "$REPO/src" project retry-cap <<<"$doc"
 check "project: exit 0" $rc
 f="$(saved_file)"
@@ -104,7 +104,7 @@ new_sandbox; new_repo; mkdir "$HOME/.devloop"
 doc='# Handoff
 Source repo: '"$REPO"'
 Edit `src/retry.ts` and ./src/retry.ts, then read README.md.
-Spec: `.devloop/tracker/retry-backoff/spec.md`. Tasks: .devloop/tracker/retry-backoff/tasks/
+Spec: `.devloop/features/retry-backoff/SPEC.md`. Tickets: .devloop/features/retry-backoff/tickets/
 Already absolute: '"$REPO"'/src/retry.ts
 Link: https://example.com/src/retry.ts
 ```
@@ -116,7 +116,7 @@ f="$(saved_file)"
 case "$f" in "$HOME/.devloop/handoffs/"*-retry-cap.md) true ;; *) false ;; esac; check "user expand: saved under ~/.devloop/handoffs" $?
 c="$(cat "$f" 2>/dev/null)"
 echo "$c" | grep -qF "Edit \`$REPO/src/retry.ts\` and $REPO/src/retry.ts, then read $REPO/README.md."; check "user expand: code span, ./ form, prose and trailing period handled" $?
-echo "$c" | grep -qF "Spec: \`$REPO/.devloop/tracker/retry-backoff/spec.md\`. Tasks: $REPO/.devloop/tracker/retry-backoff/tasks/"; check "user expand: dotted dirs and trailing slash" $?
+echo "$c" | grep -qF "Spec: \`$REPO/.devloop/features/retry-backoff/SPEC.md\`. Tickets: $REPO/.devloop/features/retry-backoff/tickets/"; check "user expand: dotted dirs and trailing slash" $?
 echo "$c" | grep -qxF "Already absolute: $REPO/src/retry.ts"; check "user expand: absolute path untouched" $?
 echo "$c" | grep -qxF "Link: https://example.com/src/retry.ts"; check "user expand: URL untouched" $?
 echo "$c" | grep -qxF "npm test $REPO/src/retry.ts"; check "user expand: inside fenced block" $?

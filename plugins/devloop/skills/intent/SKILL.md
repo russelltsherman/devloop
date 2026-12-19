@@ -2,7 +2,6 @@
 name: intent
 description: Capture what you want and why before any design starts. A short interview writes .devloop/features/<slug>/INTENT.md, a standalone brief (goal, success criteria, scope, constraints, open questions) that another agent can design and plan from. Before the file is written, a subagent reviews the draft with intent-review, for up to two rounds. Works for any kind of project; asks about outcomes, not solutions.
 argument-hint: "[what you want to do, in a sentence or two]"
-disable-model-invocation: true
 ---
 
 # Intent: capture what the operator wants

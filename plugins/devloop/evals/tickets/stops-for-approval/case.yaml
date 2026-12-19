@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: stops-for-approval
+expected_outcome: "From a fully decided spec for a program that doesn't exist yet, presents a numbered ticket breakdown whose first ticket is a foundation ticket blocking the rest, shows each ticket's title, blockers, what it delivers and what starts it red, asks about granularity, blocking edges and merges or splits, and writes nothing."
+context:
+  scaffold_script: setup.sh

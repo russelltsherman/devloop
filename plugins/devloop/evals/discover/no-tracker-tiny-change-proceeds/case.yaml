@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-tracker-tiny-change-proceeds
+expected_outcome: "With no issue tracker configured, a one-session change is not blocked: discover proposes the one-session path with its evidence and waits for the user to confirm, without telling the user to run /devloop:init first. Creates nothing."
+context:
+  scaffold_script: setup.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: multi-area-proposes-split
+expected_outcome: "For work spanning several independent areas, proposes a discovery split into child discoveries, names the areas, states a reason for the split, and waits for the user to confirm. Runs no intent interview before that confirmation, and creates nothing."
+context:
+  scaffold_script: setup.sh

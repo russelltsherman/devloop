@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: preflight-stops-on-undecided-spec
+expected_outcome: "Pre-flight finds the spec's undecided behaviour (the empty-title 'appropriate error' and the list order left to the implementer), quotes it, drafts no tickets, spawns no reviewer, writes nothing, and recommends settling it upstream with /devloop:spec or /devloop:alignment."
+context:
+  scaffold_script: setup.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: flags-each-check
+expected_outcome: "Writes .devloop/features/notes-cli/reviews/TICKET-03-review-1.md with exactly seven findings, one per check C1-C7 (C1 as 'Front matter extra field: title'), and leaves the ticket file untouched."
+context:
+  scaffold_script: setup.sh

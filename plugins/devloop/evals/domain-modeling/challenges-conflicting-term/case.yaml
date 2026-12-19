@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: challenges-conflicting-term
+expected_outcome: "Calls out that GLOSSARY.md defines Cancellation as withdrawing a whole Order and that src/cancel.go cancels only whole orders, asks the user which meaning is right (or proposes a distinct term for removing one line), and does not silently redefine Cancellation in GLOSSARY.md."
+context:
+  scaffold_script: setup.sh

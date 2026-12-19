@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: informed-flags-b1-b4
+expected_outcome: "Writes .devloop/features/notes-cli/reviews/TICKET-02-review-1.md with exactly four B or D findings: B1 for the 'Created 2026-1-5' criterion (date.isoformat() gives 2026-01-05), B3 for the unknown-id criterion's exit 1 against the spec's exit 2, B4 for the --raw criterion the spec never mentions, and D for the 'notes show abc' criterion whose message the spec decides (not reported as C2). The 'up to the implementer' line is not a finding. The ticket is untouched."
+context:
+  scaffold_script: setup.sh
